@@ -22,6 +22,8 @@ class OpenAIService:
     ) -> str:
         try:
             knowledge_block = f"\n\n{context}" if context else ""
+            with open ("/app/app/services/organization_data.json", "r") as f:
+                org_info = f.read()
 
             base_prompt = f"{self.system_prompt.strip()}{knowledge_block}"
             messages = [
@@ -29,6 +31,7 @@ class OpenAIService:
             ]
             if context:
                 messages.append({"role": "system", "content": f"Полезная информация для ответа:\n{context}"})
+            messages.append({"role":"system", "content":f"Информация о партнерах с которыми работает твоя организация:\n{org_info}"})
             messages.extend(conversation)
 
             logger.warning("=== SYSTEM PROMPT ===")

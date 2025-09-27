@@ -19,6 +19,8 @@ sqlalchemy = "^2.0.41"
 pydantic-settings = "^2.10.1"
 pgvector = "^0.4.1"
 asyncpg = "^0.30.0"
+beautifulsoup4 = "^4.13.4"
+aiohttp = "^3.12.14"
 
 [tool.poetry.group.dev.dependencies]
 alembic = "^1.16.4"
